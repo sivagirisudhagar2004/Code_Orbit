@@ -1,0 +1,3 @@
+mkdir advanced-api && cd advanced-api
+npm init -y
+npm install express uuid cors dotenv
