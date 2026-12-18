@@ -1,0 +1,170 @@
+/* --- Base Variables --- */
+:root {
+    --bg-color: #050505; /* Very dark background */
+    --text-color: #f8fafc;
+    --text-muted: #94a3b8;
+    --primary: #6366f1; /* Indigo */
+    --secondary: #ec4899; /* Pink */
+    --accent: #06b6d4; /* Cyan */
+    
+    /* Glassmorphism Variables */
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* =========================================
+   1. ADVANCED BACKGROUND DESIGN
+   ========================================= */
+
+/* The Tech Grid Pattern */
+.bg-grid {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    z-index: -2;
+    /* Creates a subtle dotted/line grid */
+    background-image: 
+        linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+    -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+}
+
+/* Container for the floating blobs */
+.bg-blobs {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    z-index: -1;
+    overflow: hidden;
+    filter: blur(100px); /* Creates the glowing effect */
+}
+
+/* The Blobs */
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: float 20s infinite ease-in-out alternate;
+}
+
+.blob-1 {
+    top: -10%; left: -10%;
+    width: 50vw; height: 50vw;
+    background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+    animation-delay: 0s;
+}
+
+.blob-2 {
+    bottom: -10%; right: -10%;
+    width: 60vw; height: 60vw;
+    background: radial-gradient(circle, var(--secondary) 0%, transparent 70%);
+    animation-delay: -5s;
+}
+
+.blob-3 {
+    top: 40%; left: 40%;
+    width: 40vw; height: 40vw;
+    background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+    animation-delay: -10s;
+}
+
+/* Animation Keyframes for the blobs */
+@keyframes float {
+    0% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
+    100% { transform: translate(0, 0) scale(1); }
+}
+
+/* =========================================
+   2. GLASSMORPHISM UTILITY
+   ========================================= */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px); /* The frosted glass effect */
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* =========================================
+   3. LAYOUT & CONTENT
+   ========================================= */
+.content-wrapper {
+    position: relative;
+    z-index: 1; /* Keeps content above background */
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Navbar */
+#navbar { padding: 1rem 0; position: sticky; top: 20px; z-index: 100; }
+.nav-content {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 2rem;
+}
+.logo { font-size: 1.5rem; font-weight: 800; color: var(--text-color); text-decoration: none; }
+.nav-links { display: flex; list-style: none; gap: 2rem; }
+.nav-links a { color: var(--text-color); text-decoration: none; font-weight: 600; transition: 0.3s; }
+.nav-links a:hover { color: var(--accent); }
+
+/* Hero Section */
+#hero {
+    min-height: 80vh; display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 2rem 0;
+}
+.hero-content { padding: 4rem 2rem; max-width: 800px; }
+.hero-content h1 { font-size: 4rem; line-height: 1.1; margin-bottom: 1.5rem; }
+.gradient-text {
+    background: linear-gradient(to right, var(--primary), var(--secondary), var(--accent));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.hero-content p { font-size: 1.2rem; color: var(--text-muted); margin-bottom: 2rem; }
+
+/* Buttons */
+.btn {
+    display: inline-block; padding: 1rem 2.5rem;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white; text-decoration: none; border-radius: 30px;
+    font-weight: 600; transition: transform 0.3s, box-shadow 0.3s;
+}
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(99, 102, 241, 0.5);
+}
+
+/* Sections & Grids */
+.section { padding: 4rem 0; }
+.section-title { font-size: 2.5rem; margin-bottom: 3rem; text-align: center; }
+.skills-grid, .projects-grid { display: grid; gap: 1.5rem; }
+.skills-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.projects-grid { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+
+.skill-card, .project-card {
+    padding: 2rem; text-align: center; transition: transform 0.3s, background 0.3s;
+}
+.skill-card:hover, .project-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.08); /* Brightens on hover */
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .hero-content h1 { font-size: 2.5rem; }
+    .nav-links { display: none; }
+    .blob { filter: blur(60px); opacity: 0.4; } /* Reduce blur for mobile performance */
+}
