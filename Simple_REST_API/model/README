@@ -1,0 +1,89 @@
+📁 Task 3: Simple REST API with Node.js (README.md)
+
+```markdown
+# Simple REST API with Node.js
+
+A basic REST API built with Node.js and Express.js. It supports CRUD operations (Create, Read, Update, Delete) and uses an in-memory array for storage.
+
+## 📋 Prerequisites
+You must have **Node.js** installed on your computer. 
+* Download it here if you don't have it: [nodejs.org](https://nodejs.org/)
+* You also need **Postman** (which you mentioned you have).
+
+## 🚀 How to Run
+1. Open your terminal or command prompt.
+2. Navigate to the folder containing `server.js`:
+   ```bash
+   cd path/to/your/folder
+```
+
+3. Initialize the Node project (creates a package.json):
+   ```bash
+   npm init -y
+   ```
+4. Install Express (this downloads the framework):
+   ```bash
+   npm install express
+   ```
+5. Start the server:
+   ```bash
+   node server.js
+   ```
+6. You should see: Server running on http://localhost:3000
+
+🔍 How to Test with Postman
+
+Make sure your server is running in the terminal before testing!
+
+1. GET (View all notes)
+
+· Method: GET
+· URL: http://localhost:3000/notes
+· Body: None
+· Click Send. You should see the default note.
+
+2. POST (Add a new note)
+
+· Method: POST
+· URL: http://localhost:3000/notes
+· Headers: Content-Type: application/json
+· Body: Select raw -> JSON. Paste this:
+  ```json
+  {
+    "title": "My New Note",
+    "content": "This is the content of my new note."
+  }
+  ```
+· Click Send. You should get a 201 Created response.
+
+3. PUT (Update an existing note)
+
+· Method: PUT
+· URL: http://localhost:3000/notes/1 (Note: the /1 is the ID)
+· Headers: Content-Type: application/json
+· Body: Select raw -> JSON. Paste this:
+  ```json
+  {
+    "title": "Updated Note Title"
+  }
+  ```
+· Click Send. You should see the updated note.
+
+4. DELETE (Delete a note)
+
+· Method: DELETE
+· URL: http://localhost:3000/notes/1
+· Click Send. You should see the deleted note in the response.
+
+🛠️ Troubleshooting Postman Errors
+
+· Error: Cannot find module 'express'
+  · Fix: You forgot to run npm install express in the terminal. Do that, then run node server.js again.
+· Error: connect ECONNREFUSED 127.0.0.1:3000
+  · Fix: Your server is not running. Check your terminal. Did you run node server.js? Did you close the terminal?
+· Error: EADDRINUSE: address already in use :::3000
+  · Fix: You have another server running on port 3000. Open server.js and change const PORT = 3000; to const PORT = 3001;, save, and run node server.js again. Then update your Postman URL to http://localhost:3001.
+· Error: Cannot GET /notes (Postman returns 404)
+  · Fix: Check your URL. Make sure you didn't add a trailing slash (/notes/), and ensure you are using the correct HTTP method (GET, not POST).
+· Postman keeps sending undefined data to the server.
+  · Fix: You forgot to set the Headers. Make sure Content-Type is set exactly to application/json, and your Body is set to raw -> JSON.
