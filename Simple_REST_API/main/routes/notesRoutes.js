@@ -1,5 +1,5 @@
 const express = require('express');
-const notesController = require('../controllers/notesController');
+const notesController = require('../controllers/notesControllers');
 
 const router = express.Router();
 
