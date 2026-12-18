@@ -9,7 +9,7 @@ router
     .post(notesController.createNote);
 
 router
-    .route('/id')
+    .route('/:id')
     .get(notesController.getNote)
     .put(notesController.updateNote)
     .delete(notesController.deleteNote);

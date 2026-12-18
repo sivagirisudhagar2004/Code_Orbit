@@ -28,7 +28,7 @@ app.post('/notes', (req, res) => {
 });
 
 // 3. PUT: Update an existing note
-app.put('/notes/id', (req, res) => {
+app.put('/notes/:id', (req, res) => {
     const noteId = parseInt(req.params.id);
     const note = notes.find(n => n.id === noteId);
     
@@ -41,7 +41,7 @@ app.put('/notes/id', (req, res) => {
     res.json(note);
 });
 // 4. PACTH: Update an existing note
-app.patch('/notes/id', (req, res) => {
+app.patch('/notes/:id', (req, res) => {
     const noteId = parseInt(req.params.id);
     const note = notes.find(n => n.id === noteId);
     
