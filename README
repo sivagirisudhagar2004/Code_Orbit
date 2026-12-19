@@ -1,0 +1,27 @@
+
+📁 Task 2: To-Do List Web App (README.md)
+
+```markdown
+# To-Do List Web App
+
+A dynamic to-do list application using HTML, CSS, and Vanilla JavaScript with browser `localStorage` for data persistence.
+
+## 🚀 How to Run
+No server or installation is required.
+1. Save the `index.html` file.
+2. Double-click the file to open it in your browser.
+
+## 🔍 How to Test
+1. **Add a Task:** Type "Test Task" in the input and click "Add" (or press Enter). The task should appear in the list.
+2. **Edit/Toggle:** Check the checkbox next to the task. The text should get a strikethrough.
+3. **Delete:** Click the red "Delete" button. The task should disappear.
+4. **Persistence (localStorage):** Add a few tasks, then **refresh the page**. The tasks should remain in the list.
+
+## 🛠️ Troubleshooting
+* **Issue:** Tasks disappear when I refresh.
+  * **Fix:** Check your browser settings. Sometimes "Incognito Mode" or strict privacy settings block `localStorage`. Ensure you are not in Incognito mode.
+* **Issue:** I get a `JSON.parse` error in the console.
+  * **Fix:** This happens if `localStorage` gets corrupted. Open DevTools (F12) -> Application -> Local Storage -> Right-click and clear it. Refresh the page.
+```
+
+---
